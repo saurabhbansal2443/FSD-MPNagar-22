@@ -7,8 +7,7 @@ const Pdp = () => {
   const { id } = useParams();
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  console.log(productData);
+  const [mainImage, setMainImage] = useState(null);
 
   async function getData() {
     if (!id) return;
@@ -17,6 +16,7 @@ const Pdp = () => {
       let apiData = await fetch(`https://dummyjson.com/products/${id}`);
       let data = await apiData.json();
       setProductData(data);
+      setMainImage(data?.thumbnail);
     } catch (err) {
       console.log(err);
     } finally {
@@ -57,7 +57,7 @@ const Pdp = () => {
                 </span>
 
                 <img
-                  src={productData.thumbnail}
+                  src={mainImage}
                   alt={productData.title}
                   className="h-full w-full object-contain"
                 />
@@ -67,6 +67,9 @@ const Pdp = () => {
               <div className="mt-4 flex gap-3 overflow-x-auto">
                 {productData.images?.map((image, index) => (
                   <div
+                    onClick={() => {
+                      setMainImage(image);
+                    }}
                     key={index}
                     className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 p-2"
                   >
