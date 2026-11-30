@@ -12,6 +12,8 @@ const Carousel = () => {
   const [index, setIndex] = useState(0);
   const timerRef = useRef(null);
 
+  // let count = 0;
+
   const handleRight = () => {
     setIndex((preIndex) => {
       if (preIndex == ImageArray.length - 1) {
@@ -56,6 +58,7 @@ const Carousel = () => {
       clearTimeout(timerRef.current);
     }
     timerRef.current = setInterval(function () {
+      // console.log("Timer is running", count++);
       setIndex((preIndex) => {
         if (preIndex == ImageArray.length - 1) {
           return 0;
@@ -68,6 +71,11 @@ const Carousel = () => {
 
   useEffect(function () {
     addTimer();
+    // CleanUp function run when the component unmounts
+    return () => {
+      // console.log("Cleanup function run");
+      clearTimeout(timerRef.current);
+    };
   }, []);
 
   return (

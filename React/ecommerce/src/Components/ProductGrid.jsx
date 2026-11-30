@@ -5,6 +5,7 @@ import ProductGridSkeleton from "../Skeleton/ProductGridSkeleton";
 const ProductGrid = ({ slug }) => {
   const [productsData, setProductsData] = useState([]);
   const [loading, setLoading] = useState(true);
+
   async function getData() {
     try {
       setLoading(true);
