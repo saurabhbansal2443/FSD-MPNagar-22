@@ -48,7 +48,7 @@ const SearchBar = () => {
             setQuery("");
           }}
         >
-          <Close fill={"#808080"} />
+          {query.trim().length != 0 && <Close fill={"#808080"} />}
         </div>
       </div>
       {query.trim().length != 0 && (
