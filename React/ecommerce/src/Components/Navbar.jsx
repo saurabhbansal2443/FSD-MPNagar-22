@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
-import { TContext } from "../Context/ThemeContext";
+import { ThemeContext } from "../App";
 
 const Navbar = () => {
-  const theme = useContext(TContext);
+  const theme = useContext(ThemeContext);
   console.log(theme);
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white shadow-sm">

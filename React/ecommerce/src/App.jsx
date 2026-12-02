@@ -1,15 +1,17 @@
-import React from "react";
+import { useState, createContext } from "react";
 import Home from "./Screens/Home";
 import Cart from "./Screens/Cart";
 import Wishlist from "./Screens/Wishlist";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Category from "./Screens/Category";
 import Pdp from "./Screens/Pdp";
-import ThemeContext from "./Context/ThemeContext";
+
+export const ThemeContext = createContext();
 
 const App = () => {
+  const [theme, setTheme] = useState("light");
   return (
-    <ThemeContext>
+    <ThemeContext.Provider value={{ theme, setTheme }}>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -19,7 +21,7 @@ const App = () => {
           <Route path="/product/:id" element={<Pdp />} />
         </Routes>
       </BrowserRouter>
-    </ThemeContext>
+    </ThemeContext.Provider>
   );
 };
 
