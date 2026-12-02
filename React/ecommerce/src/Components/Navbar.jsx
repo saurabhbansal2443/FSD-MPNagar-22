@@ -1,10 +1,13 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
+import { TContext } from "../Context/ThemeContext";
 
 const Navbar = () => {
+  const theme = useContext(TContext);
+  console.log(theme);
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white shadow-sm">
       <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-8 px-6">

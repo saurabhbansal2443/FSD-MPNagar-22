@@ -5,10 +5,11 @@ import Wishlist from "./Screens/Wishlist";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Category from "./Screens/Category";
 import Pdp from "./Screens/Pdp";
+import ThemeContext from "./Context/ThemeContext";
 
 const App = () => {
   return (
-    <div>
+    <ThemeContext>
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -18,7 +19,7 @@ const App = () => {
           <Route path="/product/:id" element={<Pdp />} />
         </Routes>
       </BrowserRouter>
-    </div>
+    </ThemeContext>
   );
 };
 
