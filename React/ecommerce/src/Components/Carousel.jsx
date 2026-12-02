@@ -1,16 +1,20 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import Image1 from "./../Assets/Image1.webp";
 import Image2 from "./../Assets/Image2.webp";
 import Image3 from "./../Assets/Image3.webp";
 import Image4 from "./../Assets/Image4.webp";
 import ChevronRight from "../Icons/ChevronRight";
 import ChevronLeft from "../Icons/ChevronLeft";
+import { ThemeContext } from "../App";
 
 const ImageArray = [Image1, Image2, Image3, Image4];
 
 const Carousel = () => {
+  const { theme } = useContext(ThemeContext);
   const [index, setIndex] = useState(0);
   const timerRef = useRef(null);
+
+  console.log(theme);
 
   // let count = 0;
 
