@@ -6,7 +6,7 @@ import Cart from "../Icons/Cart";
 import { ThemeContext } from "../App";
 
 const Navbar = () => {
-  const theme = useContext(ThemeContext);
+  const { theme, setTheme } = useContext(ThemeContext);
   console.log(theme);
   return (
     <nav className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white shadow-sm">
@@ -44,6 +44,20 @@ const Navbar = () => {
             <Cart />
             <span className="hidden lg:block">Cart</span>
           </Link>
+
+          {/* Theme Toggle Button */}
+
+          <label className="inline-flex items-center cursor-pointer">
+            <input
+              onClick={() => {
+                setTheme(theme == "light" ? "dark" : "light");
+              }}
+              type="checkbox"
+              value={theme}
+              className="sr-only peer"
+            />
+            <div className="relative w-9 h-5 bg-blue-300     rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+          </label>
         </div>
       </div>
 
