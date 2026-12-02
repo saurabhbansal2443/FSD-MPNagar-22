@@ -56,6 +56,9 @@ const SearchBar = () => {
           {products.map(function (pObj) {
             return (
               <Link
+                onClick={() => {
+                  setQuery("");
+                }}
                 to={`/product/${pObj.id}`}
                 key={pObj.id}
                 className="flex cursor-pointer items-center gap-3 rounded-lg px-3 py-3 transition-colors hover:bg-gray-50"
