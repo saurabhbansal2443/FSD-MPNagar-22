@@ -1,3 +1,4 @@
+
 import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
@@ -7,14 +8,25 @@ import { ThemeContext } from "../App";
 
 const Navbar = () => {
   const { theme, setTheme } = useContext(ThemeContext);
-  console.log(theme);
+
+  const isDark = theme === "dark";
+
   return (
-    <nav className="sticky top-0 z-40 w-full border-b border-gray-100 bg-white shadow-sm">
+    <nav
+      className={`sticky top-0 z-40 w-full border-b shadow-sm transition-colors duration-200 ${
+        isDark
+          ? "bg-gray-950 border-gray-800"
+          : "bg-white border-gray-100"
+      }`}
+    >
       <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-8 px-6">
+
         {/* Logo */}
         <Link
           to="/"
-          className="shrink-0 text-3xl font-extrabold tracking-tight text-blue-600"
+          className={`shrink-0 text-3xl font-extrabold tracking-tight ${
+            isDark ? "text-blue-400" : "text-blue-600"
+          }`}
         >
           Nile
         </Link>
@@ -26,37 +38,45 @@ const Navbar = () => {
 
         {/* Navigation Links */}
         <div className="flex shrink-0 items-center gap-5">
+
           {/* Wishlist */}
           <Link
             to="/wishlist"
-            className="flex items-center gap-2 text-sm font-semibold text-gray-600 transition-colors hover:text-blue-600"
+            className={`flex items-center gap-2 text-sm font-semibold transition-colors hover:text-blue-500 ${
+              isDark ? "text-gray-200" : "text-gray-600"
+            }`}
           >
             <Wishlist />
-
             <span className="hidden lg:block">Wishlist</span>
           </Link>
 
           {/* Cart */}
           <Link
             to="/cart"
-            className="flex items-center gap-2 text-sm font-semibold text-gray-600 transition-colors hover:text-blue-600"
+            className={`flex items-center gap-2 text-sm font-semibold transition-colors hover:text-blue-500 ${
+              isDark ? "text-gray-200" : "text-gray-600"
+            }`}
           >
             <Cart />
             <span className="hidden lg:block">Cart</span>
           </Link>
 
           {/* Theme Toggle Button */}
-
-          <label className="inline-flex items-center cursor-pointer">
+          <label className="inline-flex cursor-pointer items-center">
             <input
-              onClick={() => {
-                setTheme(theme == "light" ? "dark" : "light");
-              }}
               type="checkbox"
-              value={theme}
-              className="sr-only peer"
+              checked={isDark}
+              onChange={() => {
+                setTheme(isDark ? "light" : "dark");
+              }}
+              className="peer sr-only"
             />
-            <div className="relative w-9 h-5 bg-blue-300     rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand"></div>
+
+            <div
+              className={`relative h-5 w-9 rounded-full transition-colors duration-200 after:absolute after:left-[2px] after:top-[2px] after:h-4 after:w-4 after:rounded-full after:bg-white after:transition-transform after:content-[''] peer-checked:after:translate-x-4 ${
+                isDark ? "bg-blue-600" : "bg-gray-300"
+              }`}
+            />
           </label>
         </div>
       </div>
