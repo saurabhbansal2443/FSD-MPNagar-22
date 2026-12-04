@@ -7,7 +7,7 @@ const CategorySkeleton = () => {
         {Array.from({ length: 10 }).map((_, index) => (
           <div
             key={index}
-            className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-gray-200"
+            className="h-11 w-28 shrink-0 animate-pulse rounded-full bg-gray-200 dark:bg-gray-700"
           />
         ))}
       </div>

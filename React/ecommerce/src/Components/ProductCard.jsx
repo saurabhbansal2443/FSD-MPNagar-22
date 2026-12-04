@@ -22,10 +22,10 @@ const ProductCard = ({ data }) => {
   return (
     <Link
       to={`/product/${id}`}
-      className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+      className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
     >
       {/* Product Image */}
-      <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gray-50 p-5">
+      <div className="relative flex h-64 items-center justify-center overflow-hidden bg-gray-50 p-5 dark:bg-gray-800">
         <img
           src={thumbnail}
           alt={title}
@@ -41,7 +41,7 @@ const ProductCard = ({ data }) => {
         <button
           type="button"
           aria-label="Add to wishlist"
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-600 shadow-md transition-colors hover:bg-red-50 hover:text-red-500"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-600 shadow-md transition-colors hover:bg-red-50 hover:text-red-500 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-red-950"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -64,7 +64,7 @@ const ProductCard = ({ data }) => {
       <div className="p-4">
         {/* Brand and Category */}
         <div className="mb-2 flex items-center justify-between gap-2">
-          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <span className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             {brand || category}
           </span>
 
@@ -74,37 +74,37 @@ const ProductCard = ({ data }) => {
         </div>
 
         {/* Title */}
-        <h3 className="mb-2 line-clamp-1 text-base font-semibold text-gray-800">
+        <h3 className="mb-2 line-clamp-1 text-base font-semibold text-gray-800 dark:text-gray-100">
           {title}
         </h3>
 
         {/* Description */}
-        <p className="mb-3 line-clamp-2 min-h-10 text-sm leading-5 text-gray-500">
+        <p className="mb-3 line-clamp-2 min-h-10 text-sm leading-5 text-gray-500 dark:text-gray-400">
           {description}
         </p>
 
         {/* Rating */}
         <div className="mb-4 flex items-center gap-1.5">
-          <span className="text-sm font-semibold text-gray-800">{rating}</span>
+          <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">{rating}</span>
 
           <span className="text-sm text-yellow-500">★★★★★</span>
 
-          <span className="text-xs text-gray-400">Rating</span>
+          <span className="text-xs text-gray-400 dark:text-gray-500">Rating</span>
         </div>
 
         {/* Price */}
         <div className="mb-4 flex items-center gap-2">
-          <span className="text-xl font-bold text-gray-900">
+          <span className="text-xl font-bold text-gray-900 dark:text-white">
             ${discountedPrice}
           </span>
 
-          <span className="text-sm text-gray-400 line-through">${price}</span>
+          <span className="text-sm text-gray-400 line-through dark:text-gray-500">${price}</span>
         </div>
 
         {/* Add to Cart */}
         <button
           type="button"
-          className="w-full rounded-lg bg-black px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800"
+          className="w-full rounded-lg bg-black px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500"
         >
           Add to Cart
         </button>

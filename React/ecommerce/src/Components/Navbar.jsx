@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import SearchBar from "./SearchBar";
 import Wishlist from "../Icons/Wishlist";
 import Cart from "../Icons/Cart";
-import { ThemeContext } from "../App";
+import { ThemeContext } from "../ThemeContext";
 
 const Navbar = () => {
   const { theme, setTheme } = useContext(ThemeContext);

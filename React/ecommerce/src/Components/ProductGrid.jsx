@@ -36,17 +36,17 @@ const ProductGrid = ({ slug }) => {
       <div className="mb-6 flex items-center justify-between">
         <div>
           {!slug && (
-            <h2 className="text-2xl font-bold text-gray-900">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
               Trending Products
             </h2>
           )}
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             Explore our latest collection
           </p>
         </div>
 
-        <span className="text-sm font-medium text-gray-500">
+        <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
           {productsData.length} Products
         </span>
       </div>

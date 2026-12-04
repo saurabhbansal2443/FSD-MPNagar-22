@@ -35,7 +35,7 @@ const HomeProductGrid = () => {
                 key={catgoryData?.slug}
                 to={`/category/${catgoryData?.slug}`}
               >
-                <div className="shrink-0 cursor-pointer rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-medium capitalize text-gray-700 shadow-sm transition-all duration-200 hover:border-black hover:bg-black hover:text-white">
+                <div className="shrink-0 cursor-pointer rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-medium capitalize text-gray-700 shadow-sm transition-all duration-200 hover:border-black hover:bg-black hover:text-white dark:border-gray-700 dark:bg-gray-900 dark:text-gray-200 dark:hover:border-white dark:hover:bg-white dark:hover:text-gray-900">
                   {catgoryData.name}
                 </div>
               </Link>
