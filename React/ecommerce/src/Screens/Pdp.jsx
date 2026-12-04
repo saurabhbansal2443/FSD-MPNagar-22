@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import PdpSkeleton from "../Skeleton/PdpSkeleton";
+import PdpReviews from "../Components/PdpReviews";
 
 const Pdp = () => {
   const { id } = useParams();
@@ -105,7 +106,9 @@ const Pdp = () => {
                   ★★★★★
                 </span>
 
-                <span className="text-sm text-gray-500 dark:text-gray-400">Customer Rating</span>
+                <span className="text-sm text-gray-500 dark:text-gray-400">
+                  Customer Rating
+                </span>
               </div>
 
               <div className="my-6 border-t border-gray-100 dark:border-gray-700" />
@@ -193,48 +196,62 @@ const Pdp = () => {
 
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Brand</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Brand
+                </p>
                 <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
                   {productData.brand || "N/A"}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Category</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Category
+                </p>
                 <p className="mt-1 font-semibold capitalize text-gray-900 dark:text-gray-100">
                   {productData.category}
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Stock</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Stock
+                </p>
                 <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
                   {productData.stock} units
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Minimum Order</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Minimum Order
+                </p>
                 <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
                   {productData.minimumOrderQuantity} units
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Weight</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Weight
+                </p>
                 <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
                   {productData.weight} g
                 </p>
               </div>
 
               <div>
-                <p className="text-sm text-gray-500 dark:text-gray-400">Availability</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  Availability
+                </p>
                 <p className="mt-1 font-semibold text-gray-900 dark:text-gray-100">
                   {productData.availabilityStatus}
                 </p>
               </div>
             </div>
           </div>
+          {/* Reviews */}
+          {productData?.reviews && <PdpReviews data={productData.reviews} />}
         </div>
       ) : (
         <div className="py-20 text-center text-gray-500 dark:text-gray-400">
