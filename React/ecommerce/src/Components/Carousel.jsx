@@ -5,8 +5,33 @@ import Image3 from "./../Assets/Image3.webp";
 import Image4 from "./../Assets/Image4.webp";
 import ChevronRight from "../Icons/ChevronRight";
 import ChevronLeft from "../Icons/ChevronLeft";
+import { Link } from "react-router-dom";
 
-const ImageArray = [Image1, Image2, Image3, Image4];
+// Phone -- "vehicle",
+// phone -- "smartphones",
+// laptop --"laptops",
+// skinCare -- "skin-care",
+
+// Path == to={`/category/${slug}`}
+
+const ImageArray = [
+  {
+    uri: Image1,
+    slug: "vehicle",
+  },
+  {
+    uri: Image2,
+    slug: "smartphones",
+  },
+  {
+    uri: Image3,
+    slug: "laptops",
+  },
+  {
+    uri: Image4,
+    slug: "skin-care",
+  },
+];
 
 const Carousel = () => {
   const [index, setIndex] = useState(0);
@@ -84,7 +109,9 @@ const Carousel = () => {
       onMouseLeave={handleMouseLeave}
       className="h-[60vh] w-screen relative"
     >
-      <img className="w-full h-full" src={ImageArray[index]} alt="" />
+      <Link to={`/category/${ImageArray[index].slug}`}>
+        <img className="w-full h-full" src={ImageArray[index].uri} alt="" />
+      </Link>
       <button
         type="button"
         aria-label="Previous slide"
