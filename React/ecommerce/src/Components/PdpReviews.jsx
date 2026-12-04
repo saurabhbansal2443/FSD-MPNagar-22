@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import ChevronDown from "../Icons/ChevronDown";
+import ChevronUp from "../Icons/ChevronUp";
 
 // [
 //     {
@@ -37,7 +38,7 @@ const PdpReviews = ({ data }) => {
               <p>
                 {reviewObj.reviewerName}, {reviewObj.rating}
               </p>
-              <ChevronDown />
+              {index == idx ? <ChevronUp /> : <ChevronDown />}
             </div>
             {index == idx && <Review data={reviewObj.comment} />}
           </div>
