@@ -1,8 +1,13 @@
 import React, { useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
+import { increment, decrement, increaseByValue } from "./Store/CounterSlice";
 
 const App = () => {
+  const count = useSelector((store) => store.counter.count);
+
+  const dispatch = useDispatch();
+
   // const [counter, setCounter] = useState(0);
   // // let counter = 0
   // const minus = () => {
@@ -27,9 +32,29 @@ const App = () => {
     <div
       style={{ display: "flex", justifyContent: "space-around", width: "20%" }}
     >
-      <button onClick={()=>{}}>Plus</button>
-      <h1>{0}</h1>
-      <button onClick={()=>{}}>Minus</button>
+      <button
+        onClick={() => {
+          dispatch(increment());
+        }}
+      >
+        Plus
+      </button>
+      <h1>{count}</h1>
+      <button
+        onClick={() => {
+          dispatch(decrement());
+        }}
+      >
+        Minus
+      </button>
+
+      <button
+        onClick={() => {
+          dispatch(increaseByValue(10));
+        }}
+      >
+        +10
+      </button>
     </div>
   );
 };
