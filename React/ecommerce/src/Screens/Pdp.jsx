@@ -3,12 +3,14 @@ import { useParams } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import PdpSkeleton from "../Skeleton/PdpSkeleton";
 import PdpReviews from "../Components/PdpReviews";
+import useCart from "../Hooks/useCart";
 
 const Pdp = () => {
   const { id } = useParams();
   const [productData, setProductData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState(null);
+  const { isProductInCart, handleCart } = useCart(productData);
 
   async function getData() {
     if (!id) return;
@@ -166,10 +168,14 @@ const Pdp = () => {
               {/* Buttons */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <button
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    handleCart();
+                  }}
                   type="button"
-                  className="flex-1 rounded-xl bg-black px-6 py-4 font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+                  className={`flex-1 rounded-xl ${isProductInCart ? "bg-blue-300" : "bg-black"} px-6 py-4 font-semibold text-white transition-colors hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500`}
                 >
-                  Add to Cart
+                  {isProductInCart ? "Remove from Cart" : "Add to Cart"}
                 </button>
 
                 <button

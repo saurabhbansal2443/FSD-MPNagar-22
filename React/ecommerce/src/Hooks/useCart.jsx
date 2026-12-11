@@ -3,19 +3,18 @@ import { useSelector, useDispatch } from "react-redux";
 import { addToCart, removeFromCart } from "../Store/ProductSlice";
 
 const useCart = (data) => {
-  const { id } = data;
   const cartData = useSelector((store) => store.product.cart);
   const dispatch = useDispatch();
 
   function handleCart() {
     if (isProductInCart) {
-      dispatch(removeFromCart(id));
+      dispatch(removeFromCart(data?.id));
     } else {
       dispatch(addToCart(data));
     }
   }
 
-  const isProductInCart = cartData[id] ? true : false;
+  const isProductInCart = cartData[data?.id] ? true : false;
 
   return { isProductInCart, handleCart };
 };
