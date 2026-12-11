@@ -1,13 +1,11 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { addToCart, removeFromCart } from "../Store/ProductSlice";
+import useCart from "../Hooks/useCart";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
-  const cartData = useSelector((store) => store.product.cart);
-  const dispatch = useDispatch();
+  const { isProductInCart, handleCart } = useCart(data);
   const navigate = useNavigate();
-  
+
   const {
     id,
     title,
@@ -24,17 +22,6 @@ const ProductCard = ({ data }) => {
   const discountedPrice = (price - (price * discountPercentage) / 100).toFixed(
     2,
   );
-
-  const isProductInCart = cartData[id] ? true : false;
-
-  function handleCart(event) {
-    event.stopPropagation()
-    if (isProductInCart) {
-      dispatch(removeFromCart(id));
-    } else {
-      dispatch(addToCart(data));
-    }
-  }
 
   return (
     <div
@@ -128,7 +115,10 @@ const ProductCard = ({ data }) => {
 
         {/* Add to Cart */}
         <button
-          onClick={handleCart}
+          onClick={(event) => {
+            event.stopPropagation();
+            handleCart();
+          }}
           type="button"
           className={`w-full rounded-lg ${isProductInCart ? "bg-blue-300" : "bg-black"} px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500`}
         >
