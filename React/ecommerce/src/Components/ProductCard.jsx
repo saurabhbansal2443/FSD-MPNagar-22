@@ -1,7 +1,13 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { addToCart, removeFromCart } from "../Store/ProductSlice";
+import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
+  const cartData = useSelector((store) => store.product.cart);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  
   const {
     id,
     title,
@@ -19,9 +25,22 @@ const ProductCard = ({ data }) => {
     2,
   );
 
+  const isProductInCart = cartData[id] ? true : false;
+
+  function handleCart(event) {
+    event.stopPropagation()
+    if (isProductInCart) {
+      dispatch(removeFromCart(id));
+    } else {
+      dispatch(addToCart(data));
+    }
+  }
+
   return (
-    <Link
-      to={`/product/${id}`}
+    <div
+      onClick={() => {
+        navigate(`/product/${id}`);
+      }}
       className="group overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-gray-800 dark:bg-gray-900"
     >
       {/* Product Image */}
@@ -85,11 +104,15 @@ const ProductCard = ({ data }) => {
 
         {/* Rating */}
         <div className="mb-4 flex items-center gap-1.5">
-          <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">{rating}</span>
+          <span className="text-sm font-semibold text-gray-800 dark:text-gray-100">
+            {rating}
+          </span>
 
           <span className="text-sm text-yellow-500">★★★★★</span>
 
-          <span className="text-xs text-gray-400 dark:text-gray-500">Rating</span>
+          <span className="text-xs text-gray-400 dark:text-gray-500">
+            Rating
+          </span>
         </div>
 
         {/* Price */}
@@ -98,18 +121,21 @@ const ProductCard = ({ data }) => {
             ${discountedPrice}
           </span>
 
-          <span className="text-sm text-gray-400 line-through dark:text-gray-500">${price}</span>
+          <span className="text-sm text-gray-400 line-through dark:text-gray-500">
+            ${price}
+          </span>
         </div>
 
         {/* Add to Cart */}
         <button
+          onClick={handleCart}
           type="button"
-          className="w-full rounded-lg bg-black px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500"
+          className={`w-full rounded-lg ${isProductInCart ? "bg-blue-300" : "bg-black"} px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500`}
         >
-          Add to Cart
+          {isProductInCart ? "Remove from Cart" : "Add to Cart"}
         </button>
       </div>
-    </Link>
+    </div>
   );
 };
 
