@@ -27,7 +27,7 @@ export const ProductSlice = createSlice({
     },
     increaseQunatity: (state, action) => {
       let id = action.payload;
-      state.cart[id].quantity + 1;
+      state.cart[id].quantity += 1;
     },
     decreaseQunatity: (state, action) => {
       let id = action.payload;
@@ -35,7 +35,7 @@ export const ProductSlice = createSlice({
       if (state.cart[id].quantity == 1) {
         delete state.cart[id];
       } else {
-        state.cart[id].quantity - 1;
+        state.cart[id].quantity -= 1;
       }
     },
   },
