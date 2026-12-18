@@ -12,7 +12,8 @@ const CartItem = ({ data }) => {
     <div className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center">
 
       {/* Product Image */}
-      <div className="flex h-32 w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800 sm:h-32 sm:w-36">
+      <div className="flex h-32 w-full shrink-0 i
+      tems-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800 sm:h-32 sm:w-36">
         <img
           src={thumbnail}
           alt={title}
