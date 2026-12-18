@@ -1,9 +1,11 @@
 import React from "react";
 import useCart from "../Hooks/useCart";
+import useWishlist from "../Hooks/useWishlist";
 import { useNavigate } from "react-router-dom";
 
 const ProductCard = ({ data }) => {
   const { isProductInCart, handleCart } = useCart(data);
+  const { isProductInWishlist, handleWishlist } = useWishlist(data);
   const navigate = useNavigate();
 
   const {
@@ -45,13 +47,17 @@ const ProductCard = ({ data }) => {
 
         {/* Wishlist Button */}
         <button
+          onClick={(event) => {
+            event.stopPropagation();
+            handleWishlist(data);
+          }}
           type="button"
           aria-label="Add to wishlist"
           className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-600 shadow-md transition-colors hover:bg-red-50 hover:text-red-500 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-red-950"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            fill="none"
+            fill={isProductInWishlist() ? "red" : "none"}
             viewBox="0 0 24 24"
             strokeWidth={1.8}
             stroke="currentColor"

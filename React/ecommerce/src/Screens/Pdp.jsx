@@ -4,6 +4,7 @@ import Navbar from "../Components/Navbar";
 import PdpSkeleton from "../Skeleton/PdpSkeleton";
 import PdpReviews from "../Components/PdpReviews";
 import useCart from "../Hooks/useCart";
+import useWishlist from "../Hooks/useWishlist";
 
 const Pdp = () => {
   const { id } = useParams();
@@ -11,6 +12,7 @@ const Pdp = () => {
   const [loading, setLoading] = useState(true);
   const [mainImage, setMainImage] = useState(null);
   const { isProductInCart, handleCart } = useCart(productData);
+  const { isProductInWishlist, handleWishlist } = useWishlist(productData);
 
   async function getData() {
     if (!id) return;
@@ -179,8 +181,11 @@ const Pdp = () => {
                 </button>
 
                 <button
+                  onClick={() => {
+                    handleWishlist(productData);
+                  }}
                   type="button"
-                  className="flex items-center justify-center gap-2 rounded-xl border border-gray-300 px-6 py-4 font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-800"
+                  className={`flex items-center justify-center gap-2 rounded-xl border ${isProductInWishlist() ? "bg-red-400" : "bg-white"} border-gray-300 px-6 py-4 font-semibold text-gray-800 transition-colors  dark:border-gray-700 dark:text-gray-100 dark:hover:bg-gray-800`}
                 >
                   <span className="text-xl">♡</span>
                   Wishlist
