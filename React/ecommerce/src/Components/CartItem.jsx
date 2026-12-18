@@ -1,29 +1,30 @@
-
 import React from "react";
 import useCart from "../Hooks/useCart";
+import { Link } from "react-router-dom";
 
 const CartItem = ({ data }) => {
   const { quantity, data: productData } = data;
-  const { title, price, thumbnail, category } = productData;
+  const { title, price, thumbnail, category, id } = productData;
 
   const { handleCart, changeQuantity } = useCart(productData);
 
   return (
     <div className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center">
-
       {/* Product Image */}
-      <div className="flex h-32 w-full shrink-0 i
-      tems-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800 sm:h-32 sm:w-36">
+      <Link
+        to={`/product/${id}`}
+        className="flex h-32 w-full shrink-0 i
+      tems-center justify-center overflow-hidden rounded-xl bg-gray-50 dark:bg-gray-800 sm:h-32 sm:w-36"
+      >
         <img
           src={thumbnail}
           alt={title}
           className="h-full w-full object-contain p-3"
         />
-      </div>
+      </Link>
 
       {/* Product Details */}
       <div className="flex flex-1 flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
         <div className="min-w-0">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">
             {category}
@@ -40,10 +41,8 @@ const CartItem = ({ data }) => {
 
         {/* Quantity and Delete Controls */}
         <div className="flex flex-wrap items-center gap-5">
-
           {/* Quantity Selector */}
           <div className="flex items-center gap-4 rounded-xl border border-gray-200 px-3 py-2 dark:border-gray-700">
-
             <button
               onClick={() => {
                 changeQuantity(true);
@@ -65,7 +64,6 @@ const CartItem = ({ data }) => {
             >
               -
             </button>
-
           </div>
 
           {/* Delete Button */}
@@ -77,7 +75,6 @@ const CartItem = ({ data }) => {
           >
             Delete
           </button>
-
         </div>
       </div>
     </div>
