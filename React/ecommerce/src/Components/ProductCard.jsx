@@ -2,8 +2,9 @@ import React from "react";
 import useCart from "../Hooks/useCart";
 import useWishlist from "../Hooks/useWishlist";
 import { useNavigate } from "react-router-dom";
+import Close from "../Icons/Close";
 
-const ProductCard = ({ data }) => {
+const ProductCard = ({ screen, data }) => {
   const { isProductInCart, handleCart } = useCart(data);
   const { isProductInWishlist, handleWishlist } = useWishlist(data);
   const navigate = useNavigate();
@@ -55,20 +56,24 @@ const ProductCard = ({ data }) => {
           aria-label="Add to wishlist"
           className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white text-gray-600 shadow-md transition-colors hover:bg-red-50 hover:text-red-500 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-red-950"
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill={isProductInWishlist() ? "red" : "none"}
-            viewBox="0 0 24 24"
-            strokeWidth={1.8}
-            stroke="currentColor"
-            className="h-5 w-5"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M21 8.25c0 4.5-9 11.25-9 11.25S3 12.75 3 8.25a4.5 4.5 0 018.1-2.7A4.5 4.5 0 0121 8.25z"
-            />
-          </svg>
+          {screen == "wishlist" ? (
+            <Close />
+          ) : (
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill={isProductInWishlist() ? "red" : "none"}
+              viewBox="0 0 24 24"
+              strokeWidth={1.8}
+              stroke="currentColor"
+              className="h-5 w-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M21 8.25c0 4.5-9 11.25-9 11.25S3 12.75 3 8.25a4.5 4.5 0 018.1-2.7A4.5 4.5 0 0121 8.25z"
+              />
+            </svg>
+          )}
         </button>
       </div>
 
@@ -124,11 +129,18 @@ const ProductCard = ({ data }) => {
           onClick={(event) => {
             event.stopPropagation();
             handleCart();
+            if (screen == "wishlist") {
+              handleWishlist(data);
+            }
           }}
           type="button"
           className={`w-full rounded-lg ${isProductInCart ? "bg-blue-300" : "bg-black"} px-4 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-gray-800 dark:bg-blue-600 dark:hover:bg-blue-500`}
         >
-          {isProductInCart ? "Remove from Cart" : "Add to Cart"}
+          {isProductInCart
+            ? "Remove from Cart"
+            : screen == "wishlist"
+              ? "Move to Cart"
+              : "Add to Cart"}
         </button>
       </div>
     </div>
