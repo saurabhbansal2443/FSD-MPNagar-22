@@ -1,40 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useParams } from "react-router-dom";
 import Navbar from "../Components/Navbar";
 import PdpSkeleton from "../Skeleton/PdpSkeleton";
 import PdpReviews from "../Components/PdpReviews";
 import useCart from "../Hooks/useCart";
 import useWishlist from "../Hooks/useWishlist";
+import useGetProduct from "../Hooks/useGetProduct";
+import PdpCarousel from "../Components/PdpCarousel";
 
 const Pdp = () => {
   const { id } = useParams();
-  const [productData, setProductData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [mainImage, setMainImage] = useState(null);
+  const { loading, productData } = useGetProduct(id);
   const { isProductInCart, handleCart } = useCart(productData);
   const { isProductInWishlist, handleWishlist } = useWishlist(productData);
-
-  async function getData() {
-    if (!id) return;
-    try {
-      setLoading(true);
-      let apiData = await fetch(`https://dummyjson.com/products/${id}`);
-      let data = await apiData.json();
-      setProductData(data);
-      setMainImage(data?.thumbnail);
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(
-    function () {
-      getData();
-    },
-    [id],
-  );
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
@@ -55,38 +33,8 @@ const Pdp = () => {
           {/* Main Product Section */}
           <div className="grid grid-cols-1 gap-10 rounded-2xl bg-white p-5 shadow-sm dark:bg-gray-900 md:grid-cols-2 md:p-8">
             {/* Product Images */}
-            <div>
-              <div className="relative flex h-[420px] items-center justify-center rounded-xl bg-gray-50 p-8 dark:bg-gray-800">
-                <span className="absolute left-5 top-5 rounded-md bg-red-500 px-3 py-1.5 text-xs font-semibold text-white">
-                  {Math.round(productData.discountPercentage)}% OFF
-                </span>
 
-                <img
-                  src={mainImage}
-                  alt={productData.title}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-
-              {/* Image Thumbnails */}
-              <div className="mt-4 flex gap-3 overflow-x-auto">
-                {productData.images?.map((image, index) => (
-                  <div
-                    onClick={() => {
-                      setMainImage(image);
-                    }}
-                    key={index}
-                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-50 p-2 dark:border-gray-700 dark:bg-gray-800"
-                  >
-                    <img
-                      src={image}
-                      alt={productData.title}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
+            {!loading && <PdpCarousel productData={productData} />}
 
             {/* Product Information */}
             <div className="flex flex-col">

@@ -7,8 +7,8 @@ import Close from "../Icons/Close";
 const CartItem = ({ data }) => {
   const { quantity, data: productData } = data;
   const { title, price, thumbnail, category, id } = productData;
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const { handleCart, changeQuantity } = useCart(productData);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const { handleWishlist } = useWishlist(productData);
   return (
     <div className="flex flex-col gap-5 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm transition-all duration-200 hover:shadow-md dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:items-center">
