@@ -14,7 +14,7 @@ const useGetProduct = (id) => {
   });
 
   async function getData() {
-    if (!id) return;
+    if (!id || productData?.id == id) return;
     try {
       console.log("Api called for ", id);
       setLoading(true);
