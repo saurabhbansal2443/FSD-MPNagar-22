@@ -14,9 +14,9 @@ const useGetProduct = (id) => {
   });
 
   async function getData() {
-    if (!id || productData != null) return;
+    if (!id) return;
     try {
-      // console.log("Api called for ", id);
+      console.log("Api called for ", id);
       setLoading(true);
       let apiData = await fetch(`https://dummyjson.com/products/${id}`);
       let data = await apiData.json();
@@ -31,6 +31,7 @@ const useGetProduct = (id) => {
 
   useEffect(
     function () {
+      console.log(id);
       getData();
     },
     [id],

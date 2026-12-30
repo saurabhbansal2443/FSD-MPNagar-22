@@ -55,6 +55,12 @@ export const ProductSlice = createSlice({
       let data = action.payload;
       state.productsData[data.id] = data;
     },
+    addProductsArray: (state, action) => {
+      let productsArray = action.payload;
+      productsArray.forEach(function (productData) {
+        state.productsData[productData.id] = productData;
+      });
+    },
   },
 });
 
@@ -66,6 +72,7 @@ export const {
   addToWishlist,
   removeFromWishlist,
   addProductData,
+  addProductsArray,
 } = ProductSlice.actions;
 
 export default ProductSlice.reducer;

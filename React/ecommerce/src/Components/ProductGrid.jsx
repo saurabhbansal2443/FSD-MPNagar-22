@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../Skeleton/ProductGridSkeleton";
+import { useDispatch } from "react-redux";
+import { addProductsArray } from "../Store/ProductSlice";
 
 const ProductGrid = ({ slug }) => {
   const [productsData, setProductsData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const dispatch = useDispatch();
 
   async function getData() {
     try {
@@ -16,6 +19,7 @@ const ProductGrid = ({ slug }) => {
       );
       let data = await apiData.json();
       setProductsData(data.products);
+      dispatch(addProductsArray(data.products));
     } catch (err) {
       console.log(err);
     } finally {
