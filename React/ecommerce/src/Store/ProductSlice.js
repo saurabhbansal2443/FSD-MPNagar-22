@@ -4,6 +4,7 @@ let initialState = {
   cart: {},
   wishlist: {},
   productsData: {},
+  categoryData: {},
 };
 
 // DataCart  = { id : {data : {complete Data of product } , Qunatity : 2 } }
@@ -61,6 +62,10 @@ export const ProductSlice = createSlice({
         state.productsData[productData.id] = productData;
       });
     },
+    addCategoryData: (state, action) => {
+      let { slug, categoryData } = action.payload;
+      state.categoryData[slug] = categoryData;
+    },
   },
 });
 
@@ -73,6 +78,7 @@ export const {
   removeFromWishlist,
   addProductData,
   addProductsArray,
+  addCategoryData,
 } = ProductSlice.actions;
 
 export default ProductSlice.reducer;

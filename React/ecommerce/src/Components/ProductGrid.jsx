@@ -1,36 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import ProductCard from "./ProductCard";
 import ProductGridSkeleton from "../Skeleton/ProductGridSkeleton";
-import { useDispatch } from "react-redux";
-import { addProductsArray } from "../Store/ProductSlice";
+import useFetchProductsData from "../Hooks/useFetchProductsData";
 
 const ProductGrid = ({ slug }) => {
-  const [productsData, setProductsData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const dispatch = useDispatch();
-
-  async function getData() {
-    try {
-      setLoading(true);
-      let apiData = await fetch(
-        slug
-          ? `https://dummyjson.com/products/${slug}`
-          : `https://dummyjson.com/products`,
-      );
-      let data = await apiData.json();
-      setProductsData(data.products);
-      dispatch(addProductsArray(data.products));
-    } catch (err) {
-      console.log(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(function () {
-    getData();
-  }, []);
-
+  const { loading, productsData } = useFetchProductsData(slug);
   if (loading) {
     return <ProductGridSkeleton />;
   }
@@ -51,7 +25,7 @@ const ProductGrid = ({ slug }) => {
         </div>
 
         <span className="text-sm font-medium text-gray-500 dark:text-gray-400">
-          {productsData.length} Products
+          {productsData?.length} Products
         </span>
       </div>
 
