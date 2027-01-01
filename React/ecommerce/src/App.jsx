@@ -1,11 +1,14 @@
 import { useState } from "react";
 import Home from "./Screens/Home";
 import Cart from "./Screens/Cart";
-import Wishlist from "./Screens/Wishlist";
+// import Wishlist from "./Screens/Wishlist";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Category from "./Screens/Category";
 import Pdp from "./Screens/Pdp";
+import { lazy, Suspense } from "react";
 import { ThemeContext } from "./ThemeContext";
+// Implemented Lazy loading 
+const Wishlist = lazy(() => import("./Screens/Wishlist"));
 
 const App = () => {
   const [theme, setTheme] = useState("light");
@@ -19,7 +22,14 @@ const App = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/cart" element={<Cart />} />
-            <Route path="/wishlist" element={<Wishlist />} />
+            <Route
+              path="/wishlist"
+              element={
+                <Suspense fallback={<div>...loading</div>}>
+                  <Wishlist />
+                </Suspense>
+              }
+            />
             <Route path="/category/:slug" element={<Category />} />
             <Route path="/product/:id" element={<Pdp />} />
           </Routes>
